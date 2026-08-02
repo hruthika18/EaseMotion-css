@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slide-Up Drawer — SaaS Showcase Layouts | EaseMotion CSS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- State-driving checkbox: toggled by any label with for="sd-toggle" -->
+<input type="checkbox" id="sd-toggle" class="sd-toggle" aria-hidden="true" />
+
+<main class="sd-page">
+  <p class="sd-eyebrow">EaseMotion CSS · Showcase</p>
+  <h1 class="sd-title">Slide-Up Drawer<br />for SaaS Showcase Layouts</h1>
+  <p class="sd-subtitle">
+    A bottom-sheet drawer that glides up from off-screen with a smooth
+    deceleration curve — perfect for pricing comparisons, feature
+    breakdowns, or upgrade prompts. Pure CSS state management via the
+    checkbox pattern, no JavaScript required.
+  </p>
+
+  <label for="sd-toggle" class="sd-trigger">
+    Compare Plans
+  </label>
+
+  <section class="sd-preview-grid">
+    <div class="sd-preview-card">
+      <h3>Starter</h3>
+      <p>For individuals getting started with the basics.</p>
+    </div>
+    <div class="sd-preview-card">
+      <h3>Growth</h3>
+      <p>For teams that need collaboration and analytics.</p>
+    </div>
+    <div class="sd-preview-card">
+      <h3>Scale</h3>
+      <p>For companies running everything at full throttle.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Clicking the backdrop closes the drawer (it's just another label) -->
+<label for="sd-toggle" class="sd-backdrop" aria-hidden="true"></label>
+
+<aside class="sd-drawer" role="dialog" aria-modal="true" aria-labelledby="sd-drawer-title">
+  <div class="sd-drawer__handle" aria-hidden="true"></div>
+  <label for="sd-toggle" class="sd-drawer__close" aria-label="Close plan comparison" tabindex="0">✕</label>
+
+  <h2 class="sd-drawer__title" id="sd-drawer-title">Compare plans</h2>
+  <p class="sd-drawer__desc">Pick the plan that fits your team today — upgrade anytime as you grow.</p>
+
+  <div class="sd-plan-grid">
+    <div class="sd-plan">
+      <span class="sd-plan__name">Starter</span>
+      <span class="sd-plan__price">$0 <span>/mo</span></span>
+      <ul class="sd-plan__features">
+        <li>1 project</li>
+        <li>Community support</li>
+        <li>Basic analytics</li>
+      </ul>
+      <span class="sd-plan__cta">Get started</span>
+    </div>
+
+    <div class="sd-plan sd-plan--highlight">
+      <span class="sd-plan__name">Growth</span>
+      <span class="sd-plan__price">$29 <span>/mo</span></span>
+      <ul class="sd-plan__features">
+        <li>Unlimited projects</li>
+        <li>Priority support</li>
+        <li>Team collaboration</li>
+        <li>Advanced analytics</li>
+      </ul>
+      <span class="sd-plan__cta">Start free trial</span>
+    </div>
+
+    <div class="sd-plan">
+      <span class="sd-plan__name">Scale</span>
+      <span class="sd-plan__price">$99 <span>/mo</span></span>
+      <ul class="sd-plan__features">
+        <li>Everything in Growth</li>
+        <li>SSO &amp; audit logs</li>
+        <li>Dedicated manager</li>
+      </ul>
+      <span class="sd-plan__cta">Contact sales</span>
+    </div>
+  </div>
+</aside>
+
+</body>
+</html>

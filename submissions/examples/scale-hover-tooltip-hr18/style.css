@@ -1,0 +1,336 @@
+/* =========================================================
+   EaseMotion CSS — Slide-Up Drawer (SaaS Showcase Layouts)
+   Pure CSS/HTML. No JavaScript, no external frameworks.
+   State (open/closed) is driven entirely by the
+   checkbox + :checked + general-sibling-selector pattern.
+   ========================================================= */
+
+:root {
+  /* Palette */
+  --sd-bg: #f6f7fb;
+  --sd-surface: #ffffff;
+  --sd-border: #e4e7ec;
+  --sd-text: #101828;
+  --sd-text-muted: #667085;
+  --sd-accent: #4f46e5;
+  --sd-accent-hover: #4338ca;
+  --sd-accent-soft: #eef2ff;
+  --sd-success: #12b76a;
+  --sd-success-soft: #ecfdf3;
+
+  /* Motion */
+  --sd-drawer-duration: 420ms;
+  --sd-drawer-ease: cubic-bezier(0.16, 1, 0.3, 1); /* smooth deceleration */
+  --sd-backdrop-duration: 320ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Hide the state-driving checkbox completely; it's controlled via labels only */
+.sd-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Page shell ---------- */
+
+.sd-page {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 8rem;
+}
+
+.sd-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sd-accent);
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.sd-title {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 0.85rem;
+}
+
+.sd-subtitle {
+  color: var(--sd-text-muted);
+  max-width: 52ch;
+  line-height: 1.65;
+  margin: 0 0 2.25rem;
+}
+
+.sd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--sd-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  border: none;
+}
+
+.sd-trigger:hover {
+  background: var(--sd-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.34);
+}
+
+.sd-trigger:active {
+  transform: translateY(0);
+}
+
+.sd-toggle:focus-visible + .sd-page .sd-trigger {
+  outline: 2px solid var(--sd-accent);
+  outline-offset: 3px;
+}
+
+.sd-preview-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.sd-preview-card {
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+
+.sd-preview-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+.sd-preview-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--sd-text-muted);
+  line-height: 1.55;
+}
+
+/* ---------- Backdrop ---------- */
+
+.sd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(16, 24, 40, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: default;
+  transition: opacity var(--sd-backdrop-duration) ease, visibility 0s linear var(--sd-backdrop-duration);
+}
+
+/* ---------- Drawer ---------- */
+
+.sd-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 31;
+  max-width: 640px;
+  margin: 0 auto;
+  max-height: min(78vh, 620px);
+  overflow-y: auto;
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 40px rgba(16, 24, 40, 0.18);
+  padding: 1.75rem 1.75rem 2.25rem;
+
+  transform: translateY(100%);
+  transition: transform var(--sd-drawer-duration) var(--sd-drawer-ease);
+  will-change: transform;
+}
+
+.sd-drawer__handle {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--sd-border);
+  margin: 0 auto 1.1rem;
+}
+
+.sd-drawer__close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.25rem;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--sd-text-muted);
+  background: var(--sd-bg);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.sd-drawer__close:hover {
+  background: var(--sd-accent-soft);
+  color: var(--sd-accent);
+}
+
+.sd-drawer__title {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin: 0 0 0.4rem;
+}
+
+.sd-drawer__desc {
+  color: var(--sd-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.sd-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.sd-plan {
+  border: 1px solid var(--sd-border);
+  border-radius: 14px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sd-plan--highlight {
+  border-color: var(--sd-accent);
+  background: var(--sd-accent-soft);
+}
+
+.sd-plan__name {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.sd-plan__price {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.sd-plan__price span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--sd-text-muted);
+}
+
+.sd-plan__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--sd-text-muted);
+}
+
+.sd-plan__features li::before {
+  content: "✓";
+  color: var(--sd-success);
+  font-weight: 700;
+  margin-right: 0.4rem;
+}
+
+.sd-plan__cta {
+  margin-top: auto;
+  text-align: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--sd-border);
+  color: var(--sd-text);
+}
+
+.sd-plan--highlight .sd-plan__cta {
+  background: var(--sd-accent);
+  border-color: var(--sd-accent);
+  color: #fff;
+}
+
+/* ---------- Open state (driven by the checkbox) ---------- */
+
+.sd-toggle:checked ~ .sd-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--sd-backdrop-duration) ease;
+}
+
+.sd-toggle:checked ~ .sd-drawer {
+  transform: translateY(0);
+}
+
+/* Prevent background scroll while the drawer is open */
+.sd-toggle:checked ~ .sd-page {
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .sd-drawer {
+    max-height: 85vh;
+    border-radius: 16px 16px 0 0;
+    padding: 1.5rem 1.25rem 2rem;
+  }
+  .sd-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Accessibility: prefers-reduced-motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-drawer,
+  .sd-backdrop,
+  .sd-trigger {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+  .sd-trigger:hover {
+    transform: none;
+  }
+}
